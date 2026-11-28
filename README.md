@@ -29,7 +29,7 @@ The container is designed to be **statically configured** - all service registra
 Configure your container once during application startup:
 
 ```typescript
-import { Container } from '@enorim/di';
+import { Container } from "@enorim/di";
 
 // Configure container at startup - do this ONCE
 function configureContainer(): Container {
@@ -53,12 +53,12 @@ const provider = container.provider();
 ### Simple Service Registration
 
 ```typescript
-import { Container } from '@enorim/di';
+import { Container } from "@enorim/di";
 
 // Define your services
 class DatabaseService {
   connect() {
-    console.log('Connected to database');
+    console.log("Connected to database");
   }
 }
 
@@ -67,7 +67,7 @@ class UserService {
 
   getUser(id: string) {
     this.db.connect();
-    return { id, name: 'John Doe' };
+    return { id, name: "John Doe" };
   }
 }
 
@@ -78,7 +78,7 @@ container.add(DatabaseService).add(UserService, [DatabaseService]);
 // Create provider and get services
 const provider = container.provider();
 const userService = provider.get(UserService);
-console.log(userService.getUser('123'));
+console.log(userService.getUser("123"));
 ```
 
 ### Service Identifiers (Interface-based)
@@ -86,13 +86,13 @@ console.log(userService.getUser('123'));
 Use service identifiers to register implementations for interfaces:
 
 ```typescript
-import { Container, createIdentifier } from '@enorim/di';
+import { Container, createIdentifier } from "@enorim/di";
 
 // Define interface and identifier
 interface Logger {
   log(message: string): void;
 }
-const Logger = createIdentifier<Logger>('Logger');
+const Logger = createIdentifier<Logger>("Logger");
 
 // Implement the interface
 class ConsoleLogger implements Logger {
@@ -105,7 +105,7 @@ class ApiService {
   constructor(private logger: Logger) {}
 
   fetch() {
-    this.logger.log('Fetching data...');
+    this.logger.log("Fetching data...");
   }
 }
 
@@ -128,11 +128,11 @@ Register multiple implementations of the same service:
 interface Storage {
   save(data: string): void;
 }
-const Storage = createIdentifier<Storage>('Storage');
+const Storage = createIdentifier<Storage>("Storage");
 
 class LocalStorage implements Storage {
   save(data: string) {
-    localStorage.setItem('data', data);
+    localStorage.setItem("data", data);
   }
 }
 
@@ -143,13 +143,11 @@ class RemoteStorage implements Storage {
 }
 
 const container = new Container();
-container
-  .addImpl(Storage('local'), LocalStorage)
-  .addImpl(Storage('remote'), RemoteStorage);
+container.addImpl(Storage("local"), LocalStorage).addImpl(Storage("remote"), RemoteStorage);
 
 const provider = container.provider();
-const localStorage = provider.get(Storage('local'));
-const remoteStorage = provider.get(Storage('remote'));
+const localStorage = provider.get(Storage("local"));
+const remoteStorage = provider.get(Storage("remote"));
 ```
 
 ### Collection Dependencies
@@ -161,7 +159,7 @@ interface Plugin {
   name: string;
   execute(): void;
 }
-const Plugin = createIdentifier<Plugin>('Plugin');
+const Plugin = createIdentifier<Plugin>("Plugin");
 
 class PluginManager {
   constructor(private plugins: Plugin[]) {}
@@ -173,8 +171,8 @@ class PluginManager {
 
 const container = new Container();
 container
-  .addImpl(Plugin('auth'), { name: 'Auth', execute: () => {} })
-  .addImpl(Plugin('logging'), { name: 'Logging', execute: () => {} })
+  .addImpl(Plugin("auth"), { name: "Auth", execute: () => {} })
+  .addImpl(Plugin("logging"), { name: "Logging", execute: () => {} })
   .add(PluginManager, [[Plugin]]); // Note the double brackets for collection
 
 const provider = container.provider();
@@ -187,26 +185,26 @@ manager.runAll(); // Executes all plugins
 Create hierarchical service scopes:
 
 ```typescript
-import { Container, createScope } from '@enorim/di';
+import { Container, createScope } from "@enorim/di";
 
-const workspaceScope = createScope('workspace');
-const pageScope = createScope('page', workspaceScope);
+const workspaceScope = createScope("workspace");
+const pageScope = createScope("page", workspaceScope);
 
 class SystemService {
-  appName = 'MyApp';
+  appName = "MyApp";
 }
 
 class WorkspaceService {
   constructor(public system: SystemService) {}
-  name = 'Default Workspace';
+  name = "Default Workspace";
 }
 
 class PageService {
   constructor(
     public system: SystemService,
-    public workspace: WorkspaceService
+    public workspace: WorkspaceService,
   ) {}
-  title = 'Default Page';
+  title = "Default Page";
 }
 
 const container = new Container();
@@ -233,7 +231,7 @@ Services can be created using factory functions for lazy initialization:
 interface Config {
   apiUrl: string;
 }
-const Config = createIdentifier<Config>('Config');
+const Config = createIdentifier<Config>("Config");
 
 class ApiClient {
   constructor(private config: Config) {}
@@ -241,7 +239,7 @@ class ApiClient {
 
 const container = new Container();
 container.addImpl(Config, (provider) => ({
-  apiUrl: process.env.API_URL || 'http://localhost:3000',
+  apiUrl: process.env.API_URL || "http://localhost:3000",
 }));
 container.add(ApiClient, [Config]);
 
@@ -287,12 +285,12 @@ class DatabaseConnection {
 
   connect() {
     this.connected = true;
-    console.log('Database connected');
+    console.log("Database connected");
   }
 
   [Symbol.dispose]() {
     this.connected = false;
-    console.log('Database disconnected');
+    console.log("Database disconnected");
   }
 }
 
@@ -332,7 +330,7 @@ provider.dispose(); // Logs: "Database disconnected"
    }
 
    // main.ts
-   import { createAppContainer } from './config/container';
+   import { createAppContainer } from "./config/container";
    const container = createAppContainer();
    const provider = container.provider();
    ```
@@ -340,14 +338,10 @@ provider.dispose(); // Logs: "Database disconnected"
 3. **Use Scopes for Modules**: Organize services by feature using scopes
 
    ```typescript
-   const authScope = createScope('auth');
-   const userScope = createScope('user');
+   const authScope = createScope("auth");
+   const userScope = createScope("user");
 
-   container
-     .scope(authScope)
-     .add(AuthService)
-     .scope(userScope)
-     .add(UserService, [AuthService]);
+   container.scope(authScope).add(AuthService).scope(userScope).add(UserService, [AuthService]);
    ```
 
 4. **Lifecycle Management**: Implement cleanup for resources

@@ -1,8 +1,23 @@
 {
   "name": "@enorim/di",
-  "description": "A light weight dependency injection library.",
-  "type": "module",
   "version": "0.0.3",
+  "description": "A light weight dependency injection library.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Saul-Mirone/di.git"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
   "scripts": {
     "lint": "oxlint .",
     "format": "oxfmt .",
@@ -10,10 +25,6 @@
     "build": "tsc",
     "test": "vitest --run",
     "prepare": "husky"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Saul-Mirone/di.git"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.0.0",
@@ -24,16 +35,5 @@
     "typescript": "^7.0.0",
     "vitest": "^5.0.0"
   },
-  "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
-  },
-  "license": "MIT",
-  "files": [
-    "src",
-    "dist"
-  ],
   "packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
 }

@@ -11,38 +11,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-    ci:
-        name: Run Tests
-        runs-on: ubuntu-latest
+  ci:
+    name: Run Tests
+    runs-on: ubuntu-latest
 
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
 
-            - uses: pnpm/action-setup@v6.1.1
-              with:
-                  run_install: false
+      - uses: pnpm/action-setup@v6.1.1
+        with:
+          run_install: false
 
-            - name: Setup Node.js
-              uses: actions/setup-node@v7
-              with:
-                  node-version-file: '.nvmrc'
-                  cache: pnpm
-                  registry-url: 'https://registry.npmjs.org'
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+          cache: pnpm
+          registry-url: "https://registry.npmjs.org"
 
-            - name: Install dependencies
-              run: pnpm install
+      - name: Install dependencies
+        run: pnpm install
 
-            - name: Build project
-              run: pnpm build
+      - name: Build project
+        run: pnpm build
 
-            - name: Run linter
-              run: pnpm lint
+      - name: Run linter
+        run: pnpm lint
 
-            - name: Run formatter check
-              run: pnpm format:check
+      - name: Run formatter check
+        run: pnpm format:check
 
-            - name: Run tests
-              run: pnpm test
-
-
+      - name: Run tests
+        run: pnpm test
